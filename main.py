@@ -34,6 +34,15 @@ LINE = "My neighbour's parrot learned to say 'standup is cancelled', and I belie
 
 
 def main() -> int:
+    # Guard the gate before writing: 1-180 chars, exactly one sentence.
+    # The entry must stay byte-identical to LINE; fail loudly instead of
+    # silently writing a line the judge would reject if LINE is ever edited.
+    if not 1 <= len(LINE) <= 180:
+        print(f"entry must be 1-180 chars, got {len(LINE)}", file=sys.stderr)
+        return 1
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        print("entry must be exactly one sentence", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
